@@ -1,28 +1,29 @@
-# Create an ADSI searcher object
-$searcher = New-Object System.DirectoryServices.DirectorySearcher
-$searcher.Filter = "(objectClass=computer)"  # Filter for computer objects
-$searcher.PageSize = 1000  # Optional: Helps with large domains
+01_T1_globalprotect.png. The HTTPS service on 193.67.24.143 responds with HTTP 302 and directs the client to the Citrix Gateway logon page at /logon/LogonPoint/tmindex.html.
 
-# Find all computer objects
-$results = $searcher.FindAll()
+02_T2_udp_ipsec.png. UDP ports 500, 4500, and 4501 on 193.67.24.143 are observed in an open|filtered state during the IKE assessment.
 
-$computerIPs = foreach ($result in $results) {
-    $computerName = $result.Properties["name"][0]
-    $ip = "Unable to resolve"
-    try {
-        # Resolve the IP address via DNS
-        $dnsResult = Resolve-DnsName -Name $computerName -ErrorAction Stop | Where-Object { $_.AddressFamily -eq 'IPv4' } | Select-Object -First 1
-        if ($dnsResult) { $ip = $dnsResult.IPAddress }
-    } catch {}
+03_T3_tcp_2000_5060.png. TCP port 5060 on 193.67.24.143 accepts an inbound connection during the service-confirmation test.
 
-    [PSCustomObject]@{
-        ComputerName = $computerName
-        IPAddress    = $ip
-    }
-}
+04_T4_management_ports.png. An ACK scan classifies TCP ports 22, 443, 4443, 8000, 8080, and 8443 on 193.67.24.143 as filtered.
 
-# Display the results
-$computerIPs | Format-Table -AutoSize
+05_T5_T6_product_and_cert.png. The service presents a publicly trusted certificate issued to *.leaseplan.com and directs HTTPS clients to the Citrix Gateway logon page.
 
-# Export to CSV (optional)
-# $computerIPs | Export-Csv -Path "C:\AD_Computer_IPs_Alt.csv" -NoTypeInformation
+06_T7_T14_tls_ciphers.png. The TLS listener on 193.67.24.143 supports TLS 1.2 and TLS 1.3, and the negotiated cipher suites receive a strength rating of A.
+
+07_T8_svn_18264.png. TCP port 18264 on 193.67.24.143 is classified as filtered.
+
+08_T9_T10_netscaler.png. The HTTPS redirect chain on 193.67.24.143 terminates at the Citrix Gateway logon page, /logon/LogonPoint/tmindex.html.
+
+09_T11_wildcard_cert.png. The certificate is a DigiCert wildcard issued to *.leaseplan.com, with leaseplan.com included in the subject alternative name.
+
+10_T12_internal_sans.png. The subject alternative names published by the certificate on 193.67.24.143 are the public names *.leaseplan.com and leaseplan.com.
+
+11_T13_redirect.png. HTTP on port 80 of 193.67.24.143 redirects the client to HTTPS on the same address, which then presents the Citrix Gateway logon page.
+
+12_T15_http_headers.png. With the Host header set to 193.67.24.143, the HTTP service redirects the client to https://193.67.24.143/.
+
+13_T16_scope.png. The certificate subject identifies 193.67.24.143 as *.leaseplan.com, issued to Leaseplan Digital B.V., Dublin.
+
+14_T8_svn_open_62.17.165.2.png. TCP port 18264 on 62.17.165.2 is reachable and identifies the service with the banner Server: Check Point SVN foundation. The same result was recorded on 62.17.165.3 and 62.17.165.4.
+
+15_cert_differs_193.67.127.150.png. The certificate served by 193.67.127.150 is issued to LeasePlan Digital B.V. under the common name prod.tr and publishes internal production service names in the subject alternative name extension.
