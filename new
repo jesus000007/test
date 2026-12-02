@@ -1,11 +1,28 @@
-Get-ADComputer -Filter * -Properties OperatingSystem, IPv4Address | 
-Where-Object { $_.OperatingSystem -like "*Windows*" -and $_.IPv4Address -ne $null } |
-ForEach-Object {
-    if (Test-Connection -ComputerName $_.Name -Count 1 -Quiet -ErrorAction SilentlyContinue) {
-        [PSCustomObject]@{
-            Name         = $_.Name
-            IPv4Address  = $_.IPv4Address
-            OperatingSystem = $_.OperatingSystem
-        }
+# Create an ADSI searcher object
+$searcher = New-Object System.DirectoryServices.DirectorySearcher
+$searcher.Filter = "(objectClass=computer)"  # Filter for computer objects
+$searcher.PageSize = 1000  # Optional: Helps with large domains
+
+# Find all computer objects
+$results = $searcher.FindAll()
+
+$computerIPs = foreach ($result in $results) {
+    $computerName = $result.Properties["name"][0]
+    $ip = "Unable to resolve"
+    try {
+        # Resolve the IP address via DNS
+        $dnsResult = Resolve-DnsName -Name $computerName -ErrorAction Stop | Where-Object { $_.AddressFamily -eq 'IPv4' } | Select-Object -First 1
+        if ($dnsResult) { $ip = $dnsResult.IPAddress }
+    } catch {}
+
+    [PSCustomObject]@{
+        ComputerName = $computerName
+        IPAddress    = $ip
     }
-} | Format-Table -AutoSize
+}
+
+# Display the results
+$computerIPs | Format-Table -AutoSize
+
+# Export to CSV (optional)
+# $computerIPs | Export-Csv -Path "C:\AD_Computer_IPs_Alt.csv" -NoTypeInformation
