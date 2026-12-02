@@ -1,1 +1,11 @@
-Get-ADComputer -Filter * -Properties IPv4Address | Select-Object Name, DNSHostName, IPv4Address | Format-Table -AutoSize
+Get-ADComputer -Filter * -Properties OperatingSystem, IPv4Address | 
+Where-Object { $_.OperatingSystem -like "*Windows*" -and $_.IPv4Address -ne $null } |
+ForEach-Object {
+    if (Test-Connection -ComputerName $_.Name -Count 1 -Quiet -ErrorAction SilentlyContinue) {
+        [PSCustomObject]@{
+            Name         = $_.Name
+            IPv4Address  = $_.IPv4Address
+            OperatingSystem = $_.OperatingSystem
+        }
+    }
+} | Format-Table -AutoSize
