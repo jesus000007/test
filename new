@@ -2,8 +2,7 @@
 
 02_T2_udp_ipsec.png. UDP ports 500, 4500, and 4501 on 193.67.24.143 are observed in an open|filtered state during the IKE assessment.
 
-03_T3_tcp_2000_5060.png. TCP port 5060 on 193.67.24.143 accepts an inbound connection during the service-confirmation test.
-
+mdfhgfcmhj
 04_T4_management_ports.png. An ACK scan classifies TCP ports 22, 443, 4443, 8000, 8080, and 8443 on 193.67.24.143 as filtered.
 
 05_T5_T6_product_and_cert.png. The service presents a publicly trusted certificate issued to *.leaseplan.com and directs HTTPS clients to the Citrix Gateway logon page.
