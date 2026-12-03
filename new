@@ -21,6 +21,37 @@ nmap -T3 -Pn -sV --script ssl-enum-ciphers -p 50304
 nmap -T3 -Pn -sV --script ssl-enum-ciphers -p 50307
 nmap -T3 -Pn -sV --script ssl-enum-ciphers -p 50309
 nmap -T3 -Pn -sV --script ssl-enum-ciphers -p 50310
+
+
+
+
+$ip = "192.0.2.10"
+$port = 4467
+
+$client = [System.Net.Sockets.TcpClient]::new()
+try {
+    $client.Connect($ip, $port)
+    $stream = $client.GetStream()
+    $stream.ReadTimeout = 3000
+
+    $buffer = New-Object byte[] 4096
+    try {
+        $count = $stream.Read($buffer, 0, $buffer.Length)
+        if ($count -gt 0) {
+            "Received $count bytes:"
+            [BitConverter]::ToString($buffer, 0, $count)
+            [Text.Encoding]::ASCII.GetString($buffer, 0, $count)
+        } else {
+            "Connected; server closed without sending data."
+        }
+    } catch [System.IO.IOException] {
+        "Connected, but no data arrived within the timeout."
+    }
+} catch {
+    "Connection failed: $($_.Exception.Message)"
+} finally {
+    if ($client) { $client.Dispose() }
+}
 nmap -T3 -Pn -sV --script ssl-enum-ciphers -p 50312
 nmap -T3 -Pn -sV --script ssl-enum-ciphers -p 50315
 
