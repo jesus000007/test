@@ -1,1 +1,28 @@
-hi
+
+nmap -T3 -Pn -sV --script vuln -p 4467
+nmap -T3 -Pn -sV --script vuln -p 7005
+nmap -T3 -Pn -sV --script vuln -p 8002
+nmap -T3 -Pn -sV --script vuln -p 8003
+nmap -T3 -Pn -sV --script vuln -p 8778
+nmap -T3 -Pn -sV --script vuln -p 50308
+nmap -T3 -Pn -sV --script vuln -p 50316
+
+
+
+
+
+
+nmap -T3 -Pn -sV --script ssl-enum-ciphers -p 7022
+nmap -T3 -Pn -sV --script ssl-enum-ciphers -p 7024
+nmap -T3 -Pn -sV --script ssl-enum-ciphers -p 50300
+nmap -T3 -Pn -sV --script ssl-enum-ciphers -p 50301
+nmap -T3 -Pn -sV --script ssl-enum-ciphers -p 50302
+nmap -T3 -Pn -sV --script ssl-enum-ciphers -p 50304
+nmap -T3 -Pn -sV --script ssl-enum-ciphers -p 50307
+nmap -T3 -Pn -sV --script ssl-enum-ciphers -p 50309
+nmap -T3 -Pn -sV --script ssl-enum-ciphers -p 50310
+nmap -T3 -Pn -sV --script ssl-enum-ciphers -p 50312
+nmap -T3 -Pn -sV --script ssl-enum-ciphers -p 50315
+
+
+
