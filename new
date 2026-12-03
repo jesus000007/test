@@ -1,1 +1,1 @@
-nmap -p 7022 -Pn --script http-enum -iL .\ips.txt
+nmap -p 70442 -sV -Pn --script "http-title,http-headers,http-enum,ssl-cert,vuln" -iL .\ips.txt
