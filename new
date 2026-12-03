@@ -1,1 +1,1 @@
-The target exposes the rpcbind service on port 111 (TCP/UDP), confirming the presence of the portmapper; however, no additional RPC services (such as NFS) were identified during enumeration
+nmap -p 2000 -sV --script http-enum <IP_ADDRESS>
