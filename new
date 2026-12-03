@@ -1,1 +1,1 @@
-nmap -p 111 --script rpcinfo,rpc-grind <target-IP>
+The target exposes the rpcbind service on port 111 (TCP/UDP), confirming the presence of the portmapper; however, no additional RPC services (such as NFS) were identified during enumeration
