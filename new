@@ -1,1 +1,1 @@
-nmap -p 4457,4487,4507,5060,7022 -sV -Pn --script "http-title,http-enum,sip-methods,vuln" -iL .\ips.txt
+nmap -p 7022 -Pn --script http-enum -iL .\ips.txt
