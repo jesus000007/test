@@ -1,1 +1,58 @@
-$dir = "C:\Users\M000906\Documents\5\171.68.71.47"; $target = "171.68.71.47"; New-Item -ItemType Directory -Force -Path $dir | Out-Null; Add-Type -AssemblyName System.Windows.Forms,System.Drawing; function Shot { param([string]$Name) $vs = [System.Windows.Forms.SystemInformation]::VirtualScreen; $bmp = New-Object System.Drawing.Bitmap $vs.Width, $vs.Height; $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen($vs.Left, $vs.Top, 0, 0, $bmp.Size); $path = Join-Path $dir "$Name.png"; $bmp.Save($path, [System.Drawing.Imaging.ImageFormat]::Png); $g.Dispose(); $bmp.Dispose(); Write-Host "SCREENSHOT SAVED: $path" }; Write-Host "dir=[$dir]  target=[$target]  Shot ready"
+$dir = "C:\Users\M000906\Documents\5\171.68.71.47"
+New-Item -ItemType Directory -Force -Path $dir | Out-Null
+$target = "171.68.71.47"
+
+Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+function Shot {
+  param([string]$Name)
+  $vs = [System.Windows.Forms.SystemInformation]::VirtualScreen
+  $bmp = New-Object System.Drawing.Bitmap $vs.Width, $vs.Height
+  $g = [System.Drawing.Graphics]::FromImage($bmp)
+  $g.CopyFromScreen($vs.Left, $vs.Top, 0, 0, $bmp.Size)
+  $path = Join-Path $dir "$Name.png"
+  $bmp.Save($path, [System.Drawing.Imaging.ImageFormat]::Png)
+  $g.Dispose(); $bmp.Dispose()
+  Write-Host "SCREENSHOT SAVED: $path"
+}
+
+
+
+
+
+
+
+
+
+
+$ports = 4467,5060,7005,7022,7023,7024,8002,8003,8778,10050,50300,50301,50302,50304,50307,50308,50309,50310,50312,50315,50316
+
+foreach ($p in $ports) {
+  nmap -T3 -Pn -sV --version-light -p $p $target -oN (Join-Path $dir "${p}_step1_version.txt")
+  Shot "${target}_${p}_Step1_version_scan"
+}
+
+
+
+
+
+
+
+
+
+
+
+
+$extra = @{
+  5060 = 'sip-methods'
+  8778 = 'http-title,http-headers,http-methods'
+}
+
+foreach ($p in $ports) {
+  $scripts = 'banner,auth'
+  if ($extra[$p]) { $scripts = $scripts + ',' + $extra[$p] }
+  nmap -T3 -Pn -sV --script $scripts -p $p $target -oN (Join-Path $dir "${p}_step2_scripts.txt")
+  Shot "${target}_${p}_Step2_script_scan"
+}
+
+
+
