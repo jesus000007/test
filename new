@@ -1,1 +1,1 @@
-nmap -p 2000 -sV --script http-enum <IP_ADDRESS>
+Port 111 (TCP/UDP, IPv4/IPv6) is open and exposes the rpcbind (portmapper) service, with enumeration confirming no additional RPC programs or hidden services are registered.
