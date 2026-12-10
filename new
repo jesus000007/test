@@ -1,3 +1,3 @@
-curl -sk -m 15 -i -X POST https://10.34.2.22:9163/api/agent/configuration/getUserInfo -H 'AgentId: 1' -H 'UID: 0'
-for n in $(seq 1 30); do printf 'AgentId=%-3s ' "$n"; curl -sk -m 15 -o /dev/null -D - -w 'http=%{http_code}\n' -X POST https://10.34.2.22:9163/api/agent/configuration/getUserInfo -H "AgentId: $n" -H 'UID: 0' | grep -iE '^(DspErrorCode|http=)' | tr -d '\r' | tr '\n' ' '; echo; done
-dxfvdfxvdx
+Observed on brokersdev.leaseplan.co.uk and myfleetdev.leaseplan.co.uk (193.67.127.150). Requesting a page that does not exist returns the IIS detailed error page, which reveals the application's physical path on the server (C:\inetpub\APV5\BlueWave.ActivPortal.Web), the server name and the Windows build, without authentication. Detailed errors should be disabled for remote clients.
+
+Observed on uat-dealer.ayvens.hu, uat-my.ayvens.hu, brokersdev.leaseplan.co.uk and myfleetdev.leaseplan.co.uk. The server answers a DEBUG request with 200 OK, which confirms the applications are compiled with debug="true". An anonymous user cannot attach a debugger (that request is refused with 401), so the impact is limited to disclosure of the configuration and the side effects of debug mode, such as request timeouts not being enforced. Set debug="false" in the application's Web.config.
