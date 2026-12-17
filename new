@@ -1,2 +1,1 @@
-
-Outdated OpenSSH Version (7.8) Exposed via SSH Banner to VPN Users
+Weak SSH Cryptographic Algorithms Enabled and Terrapin Protection Missing (CVE-2023-48795)
