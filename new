@@ -1,1 +1,41 @@
-OpenSSH 9.1 Exposed – Potentially Vulnerable to CVE-2024-6387 (regreSSHion) Based on Banner Fingerprinting
+F-27: Cisco Secure Email Gateways run a software release affected by CVE-2026-131530
+Severity: High CVSS 3.1 base score: 6.5 Medium (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N). Cisco gives the advisory the Security Impact Rating Critical, because the result of the attack chain is root. CVE: CVE-2026-131530 (CWE-95), first published 9 December 2026 Test case: TC-22. The version was read from the login page on 14 December 2026 and compared with the official CVE record on 17 December 2026. No exploit was attempted and no mail was sent.
+
+Description
+Both Cisco Secure Email Gateways run Cisco AsyncOS Software version 16.5.0-780. This release is on the affected list of CVE-2026-131530, which Cisco published on 9 December 2026. The vulnerability is in the Anti-Spam engine of the gateway. An unauthenticated, remote attacker can send a crafted email message that contains arbitrary code hidden in certain SMTP headers through an affected device. A successful exploit can allow the attacker to inject arbitrary code and execute arbitrary commands with root privileges on the underlying operating system. Cisco states that in December 2026 it became aware of active exploitation of this vulnerability. CISA lists the vulnerability in its Known Exploited Vulnerabilities Catalog since 9 December 2026. There are no workarounds.
+
+Observation
+The version string Version: 16.5.0-780 is shown on the login page of both email gateways before any login. The FTP greeting on port 21 shows the same version (Cisco FTP server (V16.5.0)). The official CVE record lists 16.5.0-780 among the affected releases. The finding is based on this version information only.
+
+Evidence:
+
+Screenshot: TC-22 - Version shown before login [all 12 devices].png. The last two lines show 172.16.100.43 ... Version: 16.5.0-780 and 172.16.100.44 ... Version: 16.5.0-780.
+Saved output: evidence/TC-22.txt
+Affected IP addresses
+IP address	Host name	Device	Software
+	esa1.essox.cz	Cisco Secure Email Virtual Gateway C300V	AsyncOS 16.5.0-780
+	esa2.essox.cz	Cisco Secure Email Virtual Gateway C300V	AsyncOS 16.5.0-780
+Risk / potential impact
+Unauthenticated remote code execution with root privileges: full control of both mail gateways.
+Reading, changing or deleting all email that passes through the gateways.
+Misuse of the gateways as a starting point for attacks into the ESSOX network, because the gateways stand between the Internet and the internal mail systems.
+Tampering with logs and permanent access, because the attacker has root privileges.
+Interruption of the mail flow if exploitation fails or crashes the Anti-Spam engine.
+The vulnerability is being exploited in the wild since December 2026, so the risk is immediate and not only theoretical.
+No workaround exists; only the updated Anti-Spam engine removes the weakness.
+Remediation steps
+Read the Anti-Spam engine version on both gateways and update it to 3.13.3-118 or later. Cisco distributes the fix to all licensed and supported AsyncOS releases through this engine update.
+Make sure that both gateways can reach the Cisco update servers and that automatic updates of the Anti-Spam engine are switched on.
+Run the compromise check that Cisco gives in the advisory, on each gateway and on each cluster member: grep "System Security" system_logs
+System Security: Suspected compromise indicator was found. means treat it as a compromise: follow the recommendations in the advisory and contact Cisco TAC.
+System Security: Security scan did not complete. means contact Cisco TAC.
+System Security: No compromise indicator was found. means no indicator found; install the update.
+Because root access can remove traces, also check the external network and firewall logs for unexpected uploads from the gateways to external IP addresses, or downloads from known malicious IP addresses.
+Plan the upgrade of AsyncOS to a current release and keep the Anti-Spam engine up to date.
+Ask Cisco TAC for help when the engine cannot be updated.
+References
+Cisco Security Advisory cisco-sa-esa-code-inj-8zUTerfW, first published 9 December 2026 16:00 GMT: https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW
+CVE record: https://www.cve.org/CVERecord?id=CVE-2026-131530
+NVD: https://nvd.nist.gov/vuln/detail/CVE-2026-131530
+CISA Known Exploited Vulnerabilities Catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-131530
+Sources: Cisco advisory for CVE-2026-131530
