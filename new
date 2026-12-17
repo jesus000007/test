@@ -1,1 +1,2 @@
 
+Cisco ASA SSH Service Uses Only 2048-bit RSA Host Keys, Lacking Modern Key Types (EdDSA/ECDSA)
